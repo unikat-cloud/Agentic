@@ -63,6 +63,7 @@ Wer eigene Fähigkeiten beisteuern will, findet den Ablauf in [CONTRIBUTING.md](
 - [Contributing](CONTRIBUTING.md)
 - [Security](SECURITY.md)
 - [Changelog](CHANGELOG.md)
+- [AGENTS.md](AGENTS.md)
 
 ## Lizenz
 

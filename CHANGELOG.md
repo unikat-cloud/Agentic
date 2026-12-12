@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `AGENTS.md` mit Betriebs-, Secrets- und Skills-Regeln für Agenten; in der README verlinkt.
+
 ### Changed
 
 - README ausführlich um die beiden Ziele, den Docker-Betrieb und den Umgang mit Skills erweitert.
