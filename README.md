@@ -8,6 +8,12 @@ Bereinigte Hermes-Agent-Konfiguration als Ausgangspunkt für eine eigene Instanz
 - `.env.example` — nur Variablennamen, keine Zugangsdaten.
 - `skills/` — Platzhalter für die Skills, die wir gemeinsam auswählen und später ergänzen.
 
+## Dokumente
+
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Changelog](CHANGELOG.md)
+
 ## Nutzung
 
 ```bash
