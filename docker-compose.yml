@@ -1,0 +1,102 @@
+services:
+  hermes:
+    image: "${HERMES_IMAGE}"
+    container_name: hermes
+    restart: unless-stopped
+    command: gateway run
+    ports:
+      # Gateway / API / health
+      - "${HERMES_HOST_IP}:${HERMES_GW_PORT}:8642"
+      # Webapp im Browser-Tab
+      - "${HERMES_WEB_PORT}:9120"
+    volumes:
+      - hermes-data:/opt/data
+    environment:
+      HERMES_DASHBOARD: "1"
+      HERMES_DASHBOARD_HOST: 0.0.0.0
+      HERMES_DASHBOARD_PORT: "9119"
+      HERMES_DASHBOARD_OIDC_ISSUER: "${OIDC_ISSUER}"
+      HERMES_DASHBOARD_OIDC_CLIENT_ID: "${OIDC_CLIENT_ID}"
+      HERMES_DASHBOARD_OIDC_SCOPES: "${OIDC_SCOPES}"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl -fsS http://localhost:8642/health >/dev/null &&
+          curl -fsS http://localhost:9120/api/status >/dev/null
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    networks:
+      - hermes-net
+
+  hindsight:
+    image: "${HINDSIGHT_IMAGE}"
+    container_name: hindsight
+    restart: unless-stopped
+    shm_size: 1g
+    stop_grace_period: 75s
+    environment:
+      HINDSIGHT_API_DATABASE_URL: "${HINDSIGHT_API_DATABASE_URL}"
+      HINDSIGHT_API_VECTOR_EXTENSION: pgvector
+      HINDSIGHT_API_RUN_MIGRATIONS_ON_STARTUP: "true"
+      HINDSIGHT_API_LLM_PROVIDER: openai
+      HINDSIGHT_API_LLM_BASE_URL: "${HINDSIGHT_API_LLM_BASE_URL}"
+      HINDSIGHT_API_LLM_MODEL: "${HINDSIGHT_LLM_MODEL:-deepseek-v4.1-flash}"
+      HINDSIGHT_API_LLM_API_KEY: "${HINDSIGHT_API_LLM_API_KEY}"
+      HINDSIGHT_API_EMBEDDINGS_PROVIDER: "${HINDSIGHT_API_EMBEDDINGS_PROVIDER:-openai}"
+      HINDSIGHT_API_EMBEDDINGS_LOCAL_MODEL: "${HINDSIGHT_EMBED_MODEL:-BAAI/bge-small-en-v1.5}"
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: "${HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL}"
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: "${HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL:-qwen/qwen3-embedding-8b}"
+      HINDSIGHT_API_EMBEDDINGS_OPENAI_DIMENSIONS: "${HINDSIGHT_API_EMBEDDINGS_OPENAI_DIMENSIONS:-1024}"
+      HINDSIGHT_API_RERANKER_PROVIDER: local
+      HINDSIGHT_ENABLE_CP: "false"
+      HINDSIGHT_API_LOG_LEVEL: info
+      HINDSIGHT_API_STARTUP_WAIT_SECONDS: "300"
+    depends_on:
+      hindsight-db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python3 -c "import urllib.request;
+          urllib.request.urlopen('http://localhost:8888/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    networks:
+      - hermes-net
+
+  hindsight-db:
+    image: "${HINDSIGHT_DB_IMAGE}"
+    container_name: hindsight-db
+    restart: unless-stopped
+    shm_size: 1g
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: "${POSTGRES_DB}"
+      PGDATA: /var/lib/postgresql/18/docker
+    volumes:
+      - hindsight-pg:/var/lib/postgresql/18/docker
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - hermes-net
+
+volumes:
+  hermes-data:
+  hindsight-pg:
+
+networks:
+  hermes-net:
+    driver: bridge
