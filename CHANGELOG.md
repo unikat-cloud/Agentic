@@ -4,6 +4,7 @@
 
 ### Added
 
+- 17 bereinigte Skills unter `skills/`, gegliedert in `docker/`, `audits/`, `operations/` und `mcp/`.
 - `HERMES-SOUL.md` mit bereinigten Haltungsprinzipien
 - `HERMES-AGENT.md` mit bereinigten Arbeitsregeln
 - `AGENTS.md` mit Betriebs-, Secrets- und Skills-Regeln für Agenten; in der README verlinkt.

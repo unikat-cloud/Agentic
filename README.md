@@ -52,9 +52,16 @@ Danach die Healthchecks prüfen, zum Beispiel gegen `${HERMES_HOST_IP}:${HERMES_
 
 ## Skills
 
-Der Ordner `skills/` ist bewusst noch ein Platzhalter. Dort sollen später die Fähigkeiten liegen, die wir gemeinsam auswählen und für alle verfügbar machen.
+Der Ordner `skills/` enthält die Fähigkeiten, die wir gemeinsam ausgewählt und für alle verfügbar gemacht haben. Er ist nach Einsatzgebieten gegliedert:
 
-Ein Skill ist ein eigener Ordner mit einer `SKILL.md`: kurzer Zweck, klarer Auslöser, erwartetes Ergebnis. Vorschläge laufen über ein Issue; die eigentliche Auswahl und Veröffentlichung erfolgt in einem eigenen Schritt, damit nichts unabgestimmt landet. Der Skill-Hub bleibt die Bezugsquelle zur Laufzeit; dieses Repository hält die Definitionen nachvollziehbar und offen.
+| Gruppe | Skills |
+| --- | --- |
+| `docker/` | `postgres-container-backup`, `compose-service-upgrade` |
+| `audits/` | `opnsense-audit`, `hugo-website-audit`, `stalwart-audit`, `mcp-server-audit-checklist` |
+| `operations/` | `opnsense-package-ops`, `service-decommission`, `webhook-subscriptions`, `proxmox-operations`, `stalwart-tls-dns`, `zabbix-operations`, `wazuh-operations` |
+| `mcp/` | `mcp-server-effizient-nutzen`, `litellm-spend-audit`, `github-mcp-workflow`, `n8n-mcp-workflow-ops` |
+
+Ein Skill ist ein eigener Ordner mit einer `SKILL.md`: kurzer Zweck, klarer Auslöser, erwartetes Ergebnis. Alle Definitionen sind bereinigt und enthalten keine internen Hostnamen, Konten, Zugangsdaten oder Pfade. Vorschläge laufen weiter über ein Issue; die Auswahl und Veröffentlichung erfolgt in einem eigenen Schritt, damit nichts unabgestimmt landet. Der Skill-Hub bleibt die Bezugsquelle zur Laufzeit; dieses Repository hält die Definitionen nachvollziehbar und offen.
 
 Wer eigene Fähigkeiten beisteuern will, findet den Ablauf in [CONTRIBUTING.md](CONTRIBUTING.md).
 
