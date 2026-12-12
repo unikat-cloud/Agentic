@@ -4,6 +4,8 @@
 
 ### Added
 
+- `HERMES-SOUL.md` mit bereinigten Haltungsprinzipien
+- `HERMES-AGENT.md` mit bereinigten Arbeitsregeln
 - `AGENTS.md` mit Betriebs-, Secrets- und Skills-Regeln für Agenten; in der README verlinkt.
 
 ### Changed

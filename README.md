@@ -64,6 +64,8 @@ Wer eigene Fähigkeiten beisteuern will, findet den Ablauf in [CONTRIBUTING.md](
 - [Security](SECURITY.md)
 - [Changelog](CHANGELOG.md)
 - [AGENTS.md](AGENTS.md)
+- [HERMES SOUL](HERMES-SOUL.md)
+- [HERMES Agent](HERMES-AGENT.md)
 
 ## Lizenz
 
