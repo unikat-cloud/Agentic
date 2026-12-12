@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- README ausführlich um die beiden Ziele, den Docker-Betrieb und den Umgang mit Skills erweitert.
+
 Alle nennenswerten Änderungen an diesem Repository.
 
 ## [0.1.0] - 2026-12-12
